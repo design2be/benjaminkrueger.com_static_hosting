@@ -1417,10 +1417,10 @@ document.addEventListener("DOMContentLoaded", () => {
   updateViewportCssVars();
   initAppearAnimations();
   initStartupsMarquee();
+  initJourneyTimeline();
   initProjectsSliderControls();
   loadProjects();
   initWaitlistModal();
-  initIdeaForm();
   initImprintToggle();
   initDataPolicyToggle();
   initPolicyDeepLinks();
@@ -1438,6 +1438,59 @@ window.addEventListener(
   },
   { passive: true },
 );
+
+function initJourneyTimeline() {
+  const section = document.querySelector(".journey-section");
+  const list = document.querySelector(".journey-list");
+  if (!(section instanceof HTMLElement) || !(list instanceof HTMLElement)) return;
+
+  section.classList.add("journey-enabled");
+  registerAppearElements(section.querySelectorAll(".journey-item"), { fromY: 28, fromOpacity: 0.14 });
+
+  const items = Array.from(section.querySelectorAll(".journey-item")).filter(
+    (el) => el instanceof HTMLElement,
+  );
+  if (items.length === 0) return;
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const rect = list.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const listTop = rect.top + scrollY;
+    const focusY = scrollY + vh * 0.42;
+    const progress = Math.max(0, Math.min(1, (focusY - listTop) / Math.max(1, rect.height)));
+    list.style.setProperty("--journey-progress", `${(progress * 100).toFixed(2)}%`);
+
+    let best = null;
+    let bestDist = Infinity;
+    for (const item of items) {
+      const r = item.getBoundingClientRect();
+      const visible = r.bottom > 72 && r.top < vh - 48;
+      if (visible) item.classList.add("is-revealed");
+      const mid = r.top + Math.min(r.height * 0.32, 120);
+      const dist = Math.abs(mid - vh * 0.4);
+      if (visible && dist < bestDist) {
+        bestDist = dist;
+        best = item;
+      }
+    }
+    for (const item of items) {
+      item.classList.toggle("is-active", item === best);
+    }
+  };
+
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+}
 
 function initStartupsMarquee() {
   const marquee = document.querySelector(".startups-marquee");
@@ -1757,16 +1810,10 @@ function initAppearAnimations() {
         ".section__title",
         // Paragraphs (scoped to avoid animating the entire legal footer copy).
         // Note: exclude `.section__meta` so it can animate when populated (e.g. projects updated line).
-        ".content p:not(.section__meta)",
-        // Form blocks.
-        ".field",
-        ".idea-form__actions",
+        ".content p:not(.section__meta):not(.journey-item__desc):not(.journey-item__meta):not(.journey-item__acquired)",
       ].join(", "),
     ),
   );
-
-  // Step list items (left side of "Submit idea" section).
-  registerAppearElements(document.querySelectorAll(".idea-process__item"), { fromY: 12, duration: 560 });
 
   // Ensure a deterministic top-to-bottom ordering for everything already visible.
   window.requestAnimationFrame(() => animateVisibleRegisteredInOrder());
@@ -1813,78 +1860,6 @@ function openDataPolicyPanel({ scroll = true, behavior = "smooth" } = {}) {
   if (scroll) {
     panel.scrollIntoView({ behavior, block: "start" });
   }
-}
-
-function initIdeaForm() {
-  const form = document.getElementById("idea-form");
-  if (!form) return;
-
-  const status = document.getElementById("idea-status");
-  const result = document.getElementById("idea-result");
-  const preview = document.getElementById("idea-preview");
-
-  let latestText = "";
-
-  function setStatus(message, { variant } = {}) {
-    if (!status) return;
-    status.textContent = message || "";
-    status.classList.toggle("idea-form__status--error", variant === "error");
-  }
-
-  function buildSubmission(data) {
-    const lines = [
-      "Business Idea Submission",
-      "========================",
-      "",
-      `Email: ${data.email || ""}`,
-      `Okay to contact: ${data.okToContact ? "Yes" : "No"}`,
-      "",
-      "Idea",
-      "----",
-      data.idea || "",
-    ];
-
-    lines.push("", `Submitted: ${new Date().toISOString()}`);
-    return lines.join("\n");
-  }
-
-  form.addEventListener("reset", () => {
-    setStatus("");
-    latestText = "";
-    if (result) result.hidden = true;
-    if (preview) preview.textContent = "";
-  });
-
-  form.addEventListener("submit", (e) => {
-    const fd = new FormData(form);
-    const honeypot = String(fd.get("company") || "").trim();
-    if (honeypot) {
-      e.preventDefault();
-      setStatus("Thanks! (Submission received.)");
-      form.reset();
-      return;
-    }
-
-    const data = {
-      email: String(fd.get("email") || "").trim(),
-      idea: String(fd.get("problem") || "").trim(),
-      okToContact: Boolean(fd.get("okToContact")),
-    };
-
-    if (!data.email || !data.idea) {
-      e.preventDefault();
-      setStatus("Just add your email and idea to get started.", { variant: "error" });
-      return;
-    }
-
-    latestText = buildSubmission(data);
-
-    if (preview) preview.textContent = latestText;
-    if (result) result.hidden = false;
-
-    // Allow the browser to submit the form to its configured `action`.
-    setStatus("Submitting…");
-  });
 }
 
 function initImprintToggle() {
