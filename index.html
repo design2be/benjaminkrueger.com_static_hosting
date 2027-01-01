@@ -2,38 +2,366 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Benjamin Krüger — AI Tech Founder. Building AI products in public. Bootstrapped and exited Fleetbird, a vehicle-sharing SaaS with 20M+ yearly bookings."
-    />
-    <title>Benjamin Krüger — AI Tech Founder</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9RN3HLBTE"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-W9RN3HLBTE');
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Benjamin Krüger – Founder of Fleetbird, building AI products</title>
+    <meta name="description" content="Benjamin Krüger founded Fleetbird, a vehicle-sharing platform with more than 20 million bookings a year, and sold it to Wunder Mobility. He now builds AI products in public." />
+    <link rel="canonical" href="https://benjaminkrueger.com/" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://benjaminkrueger.com/" />
+    <meta property="og:title" content="Benjamin Krüger" />
+    <meta property="og:description" content="I built and sold Fleetbird. Now I build AI products in public." />
+    <meta property="og:image" content="https://benjaminkrueger.com/img/home/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@benkrugr" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=2" />
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=2" />
     <link rel="icon" href="./favicon.ico?v=2" />
-    <link rel="shortcut icon" href="./favicon.ico?v=2" />
     <link rel="manifest" href="./site.webmanifest" />
-    <meta name="theme-color" content="#FAF9F6" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/assets/index-Oa50nJNx.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CPdK_n59.css">
+    <link rel="preload" href="./assets/fonts/BarlowCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="./img/home/hero-color.webp" as="image" />
+    <link rel="stylesheet" href="./assets/site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Benjamin Krüger",
+        "url": "https://benjaminkrueger.com/",
+        "image": "https://benjaminkrueger.com/img/benjamin_krueger.jpg",
+        "jobTitle": "Founder",
+        "email": "mailto:hello@benjaminkrueger.com",
+        "sameAs": [
+          "https://www.youtube.com/@Benjamin.Krueger",
+          "https://x.com/benkrugr",
+          "https://www.linkedin.com/in/benjamin-kr%C3%BCger-a1474688/",
+          "https://www.instagram.com/benkrugr"
+        ]
+      }
+    </script>
   </head>
-  <body>
-    <div id="root"></div>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+      <a class="brand" href="#top">Benjamin Krüger</a>
+      <nav aria-label="Main">
+        <a href="#record">Startups</a>
+        <a href="#products">Products</a>
+        <a href="#youtube">Videos</a>
+      </nav>
+      <a class="cta" href="#contact">Get in touch</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main, mobile">
+        <a href="#record">Startups</a>
+        <a href="#products">Products</a>
+        <a href="#youtube">Videos</a>
+        </nav>
+      </details>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <img src="./img/home/hero-color.webp" alt="Benjamin Krüger, smiling, in a dark overshirt" width="1284" height="1374" fetchpriority="high" />
+        <h1><span>Benjamin</span> <span>Krüger</span></h1>
+        <div class="hero-foot">
+          <ul class="wins">
+            <li><b>6</b> startups</li>
+            <li><b>14+</b> years of experience</li>
+            <li><b>20M+</b> bookings</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="#contact">Get in touch</a>
+            <a class="btn ghost" href="https://www.youtube.com/@Benjamin.Krueger" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="record" id="record" aria-labelledby="record-title">
+        <div class="head">
+          <h2 id="record-title">6 startups built.<br />One moved millions.</h2>
+          <p>Fleetbird grew to more than 20 million bookings a year and was sold to Wunder Mobility.</p>
+        </div>
+        <ul class="logos" aria-label="My six startups">
+          <li><a href="#fleetbird"><img class="l-fleetbird" src="./img/startups/logo_fleetbird_white.png" alt="Fleetbird" width="300" height="108" /></a></li>
+          <li><a href="#spotcar"><img class="l-spotcar" src="./img/startups/logo_spotcar_white.png" alt="Spotcar" width="214" height="48" /></a></li>
+          <li><a href="#nuwo"><img class="l-nuwo" src="./img/startups/logo_nuwo_white.png" alt="Nuwo" width="300" height="60" /></a></li>
+          <li><a href="#sentrybox"><img class="l-sentrybox" src="./img/startups/logo_sentrybox_white.png" alt="SentryBox" width="300" height="53" /></a></li>
+          <li><span><img class="l-unping" src="./img/startups/logo_unping_white.png" alt="Unping" width="300" height="68" /></span></li>
+          <li><span><img class="l-fameside" src="./img/startups/logo_fameside_white.png" alt="Fameside Entertainment" width="300" height="74" /></span></li>
+        </ul>
+      </section>
+
+      <section class="feature" aria-labelledby="feature-title">
+        <a class="feature-video" href="https://www.youtube.com/watch?v=uRuDdRoLKHU" target="_blank" rel="noopener" data-video="uRuDdRoLKHU" data-title="I built and launched an AI product in 7 days">
+          <img src="./img/home/video-feature.webp" alt="Play video: I built and launched an AI product in 7 days" width="1280" height="720" loading="lazy" />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </a>
+        <div>
+          <h2 id="feature-title">Now I build AI products on camera</h2>
+          <p>Start with this one: an AI product, built and launched in 7 days. It takes 8 minutes to watch.</p>
+          <a class="btn" href="https://www.youtube.com/@Benjamin.Krueger?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        </div>
+      </section>
+
+      <div id="journey">
+        <div class="fleet">
+        <article class="scene side" id="fleetbird">
+          <img class="art" src="./img/home/fleetbird-phones.webp" alt="Fleetbird app screens for finding, reserving and ending a scooter ride" width="1649" height="1728" loading="lazy" />
+          <div class="scene-in">
+            <h2 class="logo"><img src="./img/startups/logo_fleetbird_white.png" alt="Fleetbird" width="300" height="108" loading="lazy" /></h2>
+            <p class="figure">20M+</p>
+            <p class="what">bookings a year on our software</p>
+            <div class="body">
+              <p class="role">Founder, 2013–2021</p>
+              <p>The apps and back office behind car and scooter sharing at Emmy, Free2Move and Whim.</p>
+            </div>
+          </div>
+        </article>
+        <section class="exit" aria-labelledby="exit-title">
+          <h3 id="exit-title">Bootstrapped, then sold</h3>
+          <ul>
+            <li><b>€0</b> of venture capital. Fleetbird was bootstrapped.</li>
+            <li><b>8 figures</b> Wunder Mobility acquired Fleetbird in October 2018 for a low eight-figure euro sum.</li>
+            <li><b>8 years</b> From founder in 2013 to CEO of Wunder Fleet, until 2021.</li>
+          </ul>
+          <a href="https://www.deutsche-startups.de/2018/11/16/fleetbird-wunder-exit/" target="_blank" rel="noopener">Read about the exit (German)</a>
+        </section>
+        </div>
+
+        <article class="scene" id="spotcar">
+          <img class="bg" src="./img/home/spotcar-fleet.webp" alt="A long row of white Spotcar Opel Adams in front of the Berlin Victory Column" width="1536" height="1024" loading="lazy" />
+          <div class="scene-in">
+            <div>
+              <h2 class="logo"><img src="./img/startups/logo_spotcar_white.png" alt="Spotcar" width="214" height="48" loading="lazy" /></h2>
+              <p class="figure">300</p>
+              <p class="what">cars on the streets of Berlin</p>
+            </div>
+            <div class="body">
+              <p class="role">Co-founder and CTO, from 2012</p>
+              <p>Car sharing run entirely from an app. We launched in August 2014 with about 100 cars and grew from there.</p>
+              <a href="https://geistreich.digital/carsharing-spotcar-startet-berlin-mit-100-opel-adam/" target="_blank" rel="noopener">Read the launch report (German)</a>
+            </div>
+          </div>
+        </article>
+        <div class="proof">
+          <img class="clipping" src="./img/home/spotcar-article.webp" alt="Newspaper article headlined Berlin fährt aufs Teilen ab, with Benjamin Krüger sitting on the roof of a Spotcar Opel Adam" width="1212" height="1526" loading="lazy" />
+          <div class="proof-side">
+            <h3>In the Berlin press at 25</h3>
+            <p>BILD, 2014: “Berlin is crazy about sharing.” That’s me on the roof of one of our first 100 Opel Adams.</p>
+            <figure>
+              <img src="./img/home/spotcar-team.webp" alt="Five members of the Spotcar team" width="936" height="395" loading="lazy" />
+              <figcaption>The Spotcar team at launch</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <article class="scene" id="nuwo">
+          <img class="bg" src="./img/home/nuwo-team.webp" alt="Benjamin Krüger and three colleagues, the Nuwo founding team" width="2016" height="1344" loading="lazy" />
+          <div class="scene-in">
+            <div>
+              <h2 class="logo"><img src="./img/startups/logo_nuwo_white.png" alt="Nuwo" width="300" height="60" loading="lazy" /></h2>
+              <p class="figure">€2.7M</p>
+              <p class="what">raised from investors</p>
+            </div>
+            <div class="body">
+              <div class="soft-ware">
+                <img src="./img/home/nuwo-dashboard.webp" alt="Nuwo dashboard with orders and risk assessments" width="1080" height="590" loading="lazy" />
+                <img src="./img/home/nuwo-shop.webp" alt="Nuwo shop for office chairs on a tablet" width="1112" height="802" loading="lazy" />
+              </div>
+              <p class="role">Co-founder and CPO, 2023</p>
+              <p>Healthy home offices, ordered by the employer: risk assessment, ergonomic furniture and delivery in one platform.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene side" id="sentrybox">
+          <img class="art" src="./img/home/sentrybox-dashboard.webp" alt="SentryBox dashboard with alerts, a 30-day alert timeline, uptime and device details" width="1900" height="1648" loading="lazy" />
+          <div class="scene-in">
+            <h2 class="logo"><img src="./img/startups/logo_sentrybox_white.png" alt="SentryBox" width="300" height="53" loading="lazy" /></h2>
+            <p class="figure">5 min</p>
+            <p class="what">to set up cyber security monitoring</p>
+            <div class="body">
+              <p class="role">Founder and CEO, 2024–2026</p>
+              <p>A decoy for company networks that raised the alarm when an attacker touched it. We were too late to the market, so I closed it in January 2026 and wrote down why.</p>
+              <a href="https://www.sentrybox.io/en-us/blog-saying-goodbye/" target="_blank" rel="noopener">Read why I closed it</a>
+            </div>
+          </div>
+        </article>
+
+        <section class="box" aria-label="The SentryBox device and packaging">
+          <figure>
+            <img src="./img/home/sentrybox-open.webp" alt="Open SentryBox package with the black device, power adapter and network cable" width="1200" height="1200" loading="lazy" />
+            <figcaption>Device, power and cable, ready to plug in</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/home/sentrybox-product.webp" alt="SentryBox device with its cable on a light table, the screen reads: No Alerts" width="1200" height="889" loading="lazy" />
+            <figcaption>The SentryBox up close</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/home/sentrybox-benjamin.webp" alt="Benjamin Krüger between tall stacks of SentryBox packages" width="754" height="956" loading="lazy" />
+            <figcaption>Me between the boxes</figcaption>
+          </figure>
+        </section>
+      </div>
+
+      <section class="products" id="products" aria-labelledby="products-title">
+        <div class="head">
+          <h2 id="products-title">Seven products<br />in 2026</h2>
+          <p>Five are live and ready to try. Rockify and CalTrack are still in the works, and their source code is free.</p>
+        </div>
+        <ul class="rail" id="rail" tabindex="0" aria-label="Products">
+          <li>
+            <a class="poster" href="./cutty/">
+              <img src="./img/home/poster-cutty.webp" alt="" width="900" height="1600" loading="lazy" />
+              <div class="words"><h3>cutty</h3><p>Sorts your raw video takes by script line. Pick the best, export the timeline.</p></div>
+            </a>
+            <div class="under">
+              <a href="./cutty/">Try cutty</a>
+            </div>
+          </li>
+          <li>
+            <a class="poster light" href="./epicphotoai/">
+              <img src="./img/home/poster-epicphoto.webp" alt="" width="900" height="1600" loading="lazy" />
+              <div class="words"><h3>EpicPhotoAI</h3><p>Turns a few casual photos into polished portraits.</p></div>
+            </a>
+            <div class="under">
+              <a href="./epicphotoai/">Visit EpicPhotoAI</a>
+              <a class="soft" href="https://www.youtube.com/watch?v=yDi2JsvhC6s" target="_blank" rel="noopener" data-video="yDi2JsvhC6s" data-title="AI built me an app in 7 days">Watch the build</a>
+            </div>
+          </li>
+          <li>
+            <a class="poster" href="#contact" data-resource="rockify-source-code" data-app="Rockify">
+              <img src="./img/home/poster-rockify.webp" alt="" width="900" height="1600" loading="lazy" />
+              <div class="words"><h3>Rockify</h3><p>Photograph a stone and find out what it is.</p></div>
+            </a>
+            <div class="under">
+              <a href="#contact" data-resource="rockify-source-code" data-app="Rockify">Get the source code</a>
+              <a class="soft" href="https://www.youtube.com/watch?v=kzJJc8pVeN8" target="_blank" rel="noopener" data-video="kzJJc8pVeN8" data-title="Build a rock identifier with Cursor">Watch the build</a>
+            </div>
+          </li>
+          <li>
+            <a class="poster" href="./backtestai/">
+              <img src="./img/home/poster-backtest.webp" alt="" width="900" height="1600" loading="lazy" />
+              <div class="words"><h3>backtestAI</h3><p>Describe a trading strategy in plain words. See how it would have done.</p></div>
+            </a>
+            <div class="under">
+              <a href="./backtestai/">Try backtestAI</a>
+            </div>
+          </li>
+          <li>
+            <a class="poster" href="#contact" data-resource="caltrack-source-code" data-app="CalTrack">
+              <img src="./img/home/poster-caltrack.webp" alt="" width="900" height="1600" loading="lazy" />
+              <div class="words"><h3>CalTrack</h3><p>Photograph your meal and get the calories logged.</p></div>
+            </a>
+            <div class="under">
+              <a href="#contact" data-resource="caltrack-source-code" data-app="CalTrack">Get the source code</a>
+              <a class="soft" href="https://www.youtube.com/watch?v=bVeDkxdMXOs" target="_blank" rel="noopener" data-video="bVeDkxdMXOs" data-title="Build a calorie tracker with GPT">Watch the build</a>
+            </div>
+          </li>
+          <li>
+            <a class="poster light" href="./bsdex-steuerbericht-kostenlos/">
+              <img src="./img/home/poster-bsdex.webp" alt="" width="900" height="1600" loading="lazy" />
+              <div class="words"><h3>BSDEX tax report</h3><p>Free FIFO report from your BSDEX export. Your file stays in your browser. In German, not tax advice.</p></div>
+            </a>
+            <div class="under">
+              <a href="./bsdex-steuerbericht-kostenlos/">Create a report</a>
+            </div>
+          </li>
+          <li>
+            <a class="poster" href="./socialreply/">
+              <img src="./img/home/poster-socialreply.webp" alt="" width="900" height="1600" loading="lazy" />
+              <div class="words"><h3>SocialReply</h3><p>Drafts replies to social media comments in the tone you choose.</p></div>
+            </a>
+            <div class="under">
+              <a href="./socialreply/">See SocialReply</a>
+              <a class="soft" href="https://www.youtube.com/watch?v=uRuDdRoLKHU" target="_blank" rel="noopener" data-video="uRuDdRoLKHU" data-title="I built and launched an AI product in 7 days">Watch the build</a>
+            </div>
+          </li>
+        </ul>
+        <div class="arrows" id="arrows" hidden>
+          <button type="button" data-step="-1" aria-label="Previous products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg></button>
+          <button type="button" data-step="1" aria-label="More products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></button>
+        </div>
+      </section>
+
+      <section class="videos" id="youtube" aria-labelledby="videos-title">
+        <div class="head"><h2 id="videos-title">Watch me<br />build them</h2></div>
+        <ul>
+          <li><a class="video" href="https://www.youtube.com/watch?v=kzJJc8pVeN8" target="_blank" rel="noopener" data-video="kzJJc8pVeN8" data-title="Build a rock identifier with Cursor">
+            <strong>Build a rock identifier with Cursor</strong><span class="time">11 min</span><img src="./img/home/video-kzJJc8pVeN8.webp" alt="" width="640" height="360" loading="lazy" />
+          </a></li>
+          <li><a class="video" href="https://www.youtube.com/watch?v=bVeDkxdMXOs" target="_blank" rel="noopener" data-video="bVeDkxdMXOs" data-title="Build a calorie tracker with GPT">
+            <strong>Build a calorie tracker with GPT</strong><span class="time">15 min</span><img src="./img/home/video-bVeDkxdMXOs.webp" alt="" width="640" height="360" loading="lazy" />
+          </a></li>
+          <li><a class="video" href="https://www.youtube.com/watch?v=yDi2JsvhC6s" target="_blank" rel="noopener" data-video="yDi2JsvhC6s" data-title="AI built me an app in 7 days">
+            <strong>AI built me an app in 7 days</strong><span class="time">8 min</span><img src="./img/home/video-yDi2JsvhC6s.webp" alt="" width="640" height="360" loading="lazy" />
+          </a></li>
+          <li><a class="video" href="https://www.youtube.com/watch?v=uRuDdRoLKHU" target="_blank" rel="noopener" data-video="uRuDdRoLKHU" data-title="I built and launched an AI product in 7 days">
+            <strong>I built and launched an AI product in 7 days</strong><span class="time">8 min</span><img src="./img/home/video-uRuDdRoLKHU.webp" alt="" width="640" height="360" loading="lazy" />
+          </a></li>
+        </ul>
+        <p class="after"><a class="btn" href="https://www.youtube.com/@Benjamin.Krueger?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></p>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <figure><img src="./img/home/contact.webp" alt="Benjamin Krüger holding his small brown dog" width="1152" height="864" loading="lazy" /></figure>
+        <div class="contact-body">
+          <h2 id="contact-title">Say hello</h2>
+          <p>A project, a collaboration or a question about a product. Your message goes straight to me, or write to <a href="mailto:hello@benjaminkrueger.com">hello@benjaminkrueger.com</a>.</p>
+          <form id="contact-form" action="https://formsubmit.co/hello@benjaminkrueger.com" method="post">
+            <input type="hidden" name="_subject" value="New message from benjaminkrueger.com" />
+            <label class="trap" aria-hidden="true">Leave empty <input name="_honey" tabindex="-1" autocomplete="off" /></label>
+            <label for="contact-email">Your email <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+            <label for="contact-message">Your message <textarea id="contact-message" name="message" required></textarea></label>
+            <p class="status" role="status"></p>
+            <button class="btn" type="submit">Send message</button>
+            <p class="small">I use your details only to answer you. The form is delivered by FormSubmit. <a href="./data-policy.html">Data policy</a></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <ul aria-label="Social profiles">
+        <li><a href="https://www.youtube.com/@Benjamin.Krueger" target="_blank" rel="me noopener">YouTube</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-kr%C3%BCger-a1474688/" target="_blank" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://x.com/benkrugr" target="_blank" rel="me noopener">X</a></li>
+        <li><a href="https://www.instagram.com/benkrugr" target="_blank" rel="me noopener">Instagram</a></li>
+      </ul>
+      <ul aria-label="Legal and support">
+        <li><a href="./imprint.html">Imprint</a></li>
+        <li><a href="./data-policy.html">Data policy</a></li>
+        <li><a href="./support.html">Support</a></li>
+        <li><button id="consent-open" type="button" hidden>Analytics settings</button></li>
+      </ul>
+    </footer>
+
+    <dialog id="player"><button class="close" type="button" aria-label="Close video">×</button></dialog>
+
+    <dialog id="source" aria-labelledby="source-title">
+      <button class="close" type="button" aria-label="Close">×</button>
+      <h2 id="source-title">Get the source code</h2>
+      <p>Enter your email and confirm it from your inbox. You then get the link to the code.</p>
+      <form id="source-form">
+        <label for="source-email">Your email <input id="source-email" type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+        <p class="status" role="status"></p>
+        <button class="btn" type="submit">Send me the link</button>
+        <p class="small"><a href="./data-policy.html">Data policy</a></p>
+      </form>
+    </dialog>
+
+    <section class="consent" id="consent" aria-label="Analytics choice" hidden>
+      <p>May I use Google Analytics? It sets cookies. <a href="./data-policy.html">Data policy</a></p>
+      <div>
+        <button type="button" data-choice="no">No thanks</button>
+        <button type="button" data-choice="yes">Allow</button>
+      </div>
+    </section>
+
+    <script src="./assets/site.js" defer></script>
   </body>
 </html>
