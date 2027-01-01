@@ -316,3 +316,29 @@ dialog .good { color: #17603a; }
   .top .cta { padding-inline: 11px; font-size: 14px; }
   .actions .btn { padding-inline: 10px; font-size: 15px; }
 }
+
+/* Large and ultra-wide screens: the layout stops growing at 1928px (1800px of content).
+   Backgrounds still run edge to edge. --edge is the free space left and right of the layout.
+   The photos keep running edge to edge up to 2056px, the widest setting of a 16-inch MacBook Pro.
+   --out is the free space beyond that, and only there do they fade out at the sides. */
+@media (min-width: 1929px) and (min-aspect-ratio: 1001/1000) {
+  :root { --edge: calc((100vw - 1928px) / 2); --gutter: calc(64px + var(--edge)); --out: max(0px, (100vw - 2056px) / 2); }
+  .hero { min-height: clamp(640px, 100svh, 1180px); background: radial-gradient(ellipse 1003px 74% at calc(var(--edge) + 1427px) 42%, #3f9a9a 0%, #1f6c70 38%, #0f4146 72%, #0a2c31 100%); }
+  .hero > img { right: calc(var(--edge) - 58px); height: min(93%, 1195px); }
+  h1 { font-size: min(297px, 27svh); }
+
+  /* Picture sections a touch smaller than the teaser; the numbers ease down by up to 24px */
+  .scene { min-height: clamp(720px, 100svh, 1040px); }
+  .figure { font-size: calc(336px - min(var(--edge), 64px) * 0.375); }
+  .side .figure { font-size: calc(320px - min(var(--edge), 64px) * 0.375); }
+  .scene > .bg { width: min(100%, 2200px); margin-inline: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 min(var(--out), 260px), #000 calc(100% - min(var(--out), 260px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 min(var(--out), 260px), #000 calc(100% - min(var(--out), 260px)), transparent); }
+  #fleetbird { background: radial-gradient(ellipse 964px 62% at calc(var(--edge) + 1388px) 46%, #1763cf 0%, #0c3f8f 30%, #0a1f45 60%, var(--black) 100%); }
+  #fleetbird .art { right: var(--out); width: 1100px; margin-right: 0; -webkit-mask-image: linear-gradient(#000 76%, transparent 95%), linear-gradient(90deg, #000 calc(100% - min(var(--out), 300px)), transparent); mask-image: linear-gradient(#000 76%, transparent 95%), linear-gradient(90deg, #000 calc(100% - min(var(--out), 300px)), transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  #fleetbird::before { background: linear-gradient(transparent 60%, var(--black) 94%); }
+  #sentrybox { background: radial-gradient(ellipse 1620px 84% at calc(var(--edge) + 1272px) 40%, #0f3369 0%, #113063 34%, #12243f 64%, var(--black) 100%); }
+  #sentrybox .art { left: calc(var(--edge) + 906px); width: min(1230px, 118svh); }
+  #sentrybox::before { background: linear-gradient(transparent 64%, var(--black) 97%); }
+
+  .contact { min-height: clamp(760px, 100svh, 1080px); padding-left: var(--out); }
+  .contact figure img { -webkit-mask-image: linear-gradient(90deg, transparent, #000 min(var(--out), 16%), #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 min(var(--out), 16%), #000 84%, transparent); }
+}
